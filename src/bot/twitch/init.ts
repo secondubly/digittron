@@ -24,7 +24,7 @@ export const init = async ({ authProvider, api, listener, botId, ownerId, channe
   commands.push(
     createBotCommand('commands', (_, { say }) => {
       const list = commands.map((command) => `!${command.name}`).join(', ')
-      say(`They do lots of things ➡️ [${list}]`)
+      say(`They do lots of things ➡️ ${list}`)
     }),
   )
   const bot = new Bot({
