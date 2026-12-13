@@ -14,7 +14,7 @@ function formatAge(from: Date, to = new Date()): string {
 
     if (days < 0) {
         months -= 1
-        days += new Date(Date.UTC(to.getUTCFullYear(), to.getUTCMonth(), 0)).getUTCDate() // days in the month before `to`
+        days += new Date(Date.UTC(to.getUTCFullYear(), to.getUTCMonth(), 0)).getUTCDate()
     }
     if (months < 0) {
         years -= 1
