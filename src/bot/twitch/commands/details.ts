@@ -74,7 +74,10 @@ export default function details({ api, auth }: Deps) {
     } catch (e) {
       log.twitch.error(e)
     }
-  })
+  },
+{
+  description: 'Gives a summary of the current game'
+})
 }
 
 const buildResponse = (data: Game) => {

@@ -15,4 +15,7 @@ export default command('d20', 'everyone', async (_params, ctx) => {
 
     insertRoll.run(ctx.broadcasterId, ctx.userId, ctx.userName, roll, Date.now())
   }
+},
+{
+  description: 'Roll a D20'
 })

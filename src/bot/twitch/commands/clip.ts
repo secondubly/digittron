@@ -28,5 +28,8 @@ export default function clip({ api }: Pick<Deps, 'api'>) {
     }
 
     return
-  })
+  },
+{
+  description: 'Creates a clip of the last 30 seconds of stream'
+})
 }

@@ -120,6 +120,6 @@ export default function quoteCommand({ api }: { api: ApiClient }) {
         'Usage: !quote [number] | !quote search <text> | !quote add <text> - <author> | !quote delete <number>',
       )
     },
-    { userCooldown: 5, aliases: ['quotes'] },
+    { description: 'Adds/delete/show a quote from stream', userCooldown: 5, aliases: ['quotes'] },
   )
 }

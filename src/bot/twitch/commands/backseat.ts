@@ -5,4 +5,7 @@ export default command('backseat', 'everyone', async (_params, ctx) => {
   ctx.say(
     `Please do not backseat the streamer! when @${broadcasterName} needs help, they will ask for it! Thank you!`,
   )
-})
+},
+  {
+    description: 'Warning about backseating'
+  })
