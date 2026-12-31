@@ -1,4 +1,6 @@
-import { createBotCommand, type BotCommand, type BotCommandContext } from '@twurple/easy-bot'
+// TODO: refactor
+
+import { createBotCommand, type BotCommand, type BotCommandContext, type CreateBotCommandOptions } from '@twurple/easy-bot'
 import type { ChatUser } from '@twurple/chat'
 import { db } from '@core/db'
 import { log } from '@core/logger'
@@ -41,11 +43,17 @@ const insertUsage = db.prepare(
 
 export type CommandHandler = (params: string[], ctx: BotCommandContext) => void | Promise<void>
 
+type BaseOptions = Parameters<typeof createBotCommand>[2];
+
+type BotCommandOptions = BaseOptions & {
+  description?: string
+}
+
 export function command(
   name: string,
   level: PermissionLevel,
   handler: CommandHandler,
-  options?: Parameters<typeof createBotCommand>[2],
+  options?: BotCommandOptions,
   cooldown?: Cooldown,
 ): BotCommand {
   return createBotCommand(
